@@ -1,2 +1,20 @@
-# releases
-Nara Track 자동 업데이트 배포용 저장소 (설치파일·latest.yml)
+# Nara Track 배포
+
+나라장터 영업리스트 프로그램 **Nara Track**의 Windows 설치파일과 자동 업데이트 파일을 배포하는 저장소입니다. 소스코드는 포함하지 않습니다.
+
+## 설치
+
+1. [최신 Release](https://github.com/naratrack/releases/releases/latest)에서 `Nara-Track-<버전>-x64-Setup.exe`를 내려받습니다.
+2. 설치파일을 실행하고 설치 위치를 선택합니다.
+3. "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누릅니다. 코드서명 인증서를 사용하지 않는 프로그램이라 표시되는 안내입니다.
+
+## 업데이트
+
+설치 후에는 프로그램을 실행할 때 새 버전을 자동으로 확인하고 내려받습니다. 화면 상단의 **재시작하여 설치**를 누르거나, 다음에 프로그램을 종료할 때 설치됩니다. 수집 데이터와 영업기록은 사용자 폴더에 저장되어 업데이트 후에도 유지됩니다.
+
+## 배포 규칙 (관리자용)
+
+- Release 하나에 `*-Setup.exe`, `*-Setup.exe.blockmap`, `latest.yml` 세 파일을 함께 올립니다. `latest.yml`이 없으면 자동 업데이트가 동작하지 않습니다.
+- 태그는 `v<버전>`(예: `v1.0.0`)으로 하고, 버전은 프로그램의 `package.json` 버전과 같아야 합니다.
+- Draft와 Pre-release는 자동 업데이트 대상이 아닙니다. 게시(Publish)해야 반영됩니다.
+- 조직·저장소 이름(`naratrack/releases`)을 바꾸면 이미 설치된 프로그램이 업데이트를 찾지 못합니다.
